@@ -1,0 +1,11 @@
+# Example cron entry for rkhunter-rs. Not installed by the package; copy it
+# to /etc/cron.d/rkhunter-rs to use it, after recording a baseline with
+# `rkhunter-rs baseline` on a system you trust.
+#
+# Runs daily at 04:30. --quiet prints only warnings, so cron mails the
+# output only when something warned. The full report goes to the JSON file.
+
+SHELL=/bin/sh
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+30 4 * * * root mkdir -p /var/log/rkhunter-rs && rkhunter-rs check --quiet --no-colour --report-file /var/log/rkhunter-rs/report.json

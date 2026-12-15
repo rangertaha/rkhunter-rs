@@ -1,0 +1,55 @@
+# rkhunter-rs configuration. Every key is optional; the values below are
+# the defaults. See `rkhunter-rs list-checks` for the check ids.
+
+[check]
+# Checks never run.
+skip = []
+# Checks that are off by default to run anyway, e.g. ["package-verify"].
+enable = []
+
+[baseline]
+# Where `rkhunter-rs baseline` writes and `rkhunter-rs check` reads the
+# baseline (--state overrides it).
+state = "/var/lib/rkhunter-rs/baseline.json"
+# Extra files to record, and directories whose files are recorded.
+files = []
+dirs = []
+# Paths or `*` patterns left out of the baseline.
+exclude = []
+# package-verify: also report changed config files that dpkg or rpm mark
+# with `c`.
+package_conffiles = false
+
+[hidden]
+# Highest PID probed by hidden-procs; 0 means kernel.pid_max.
+max_pid = 0
+# Ports hidden-ports does not report.
+allow_ports = []
+
+[system]
+# startup-recent reports startup files changed within this many days.
+recent_days = 7
+world_writable_dirs = ["/bin", "/sbin", "/usr/bin", "/usr/sbin", "/usr/local/bin", "/usr/local/sbin", "/usr/libexec", "/etc", "/boot"]
+suid_dirs = ["/bin", "/sbin", "/usr/bin", "/usr/sbin", "/usr/local/bin", "/usr/local/sbin", "/usr/lib", "/usr/libexec", "/usr/lib64", "/opt", "/tmp", "/var/tmp", "/dev/shm"]
+hidden_dirs = ["/", "/bin", "/sbin", "/usr", "/usr/bin", "/usr/sbin", "/usr/lib", "/usr/lib64", "/usr/local", "/usr/local/bin", "/usr/local/sbin", "/usr/local/lib", "/usr/share", "/lib", "/lib64", "/etc", "/dev", "/var", "/var/lib", "/boot"]
+# Paths or `*` patterns the file checks (dev-files, hidden-files,
+# world-writable) accept.
+allow_paths = []
+# memfd names allowed in executable mappings (deleted-maps).
+allow_memfd = []
+# LD_PRELOAD values allowed in process environments (ld-preload). Firefox's
+# libmozsandbox.so is always allowed.
+allow_preload = []
+# Kernel taint letters not reported by kernel-taint, e.g. "OE" for DKMS
+# drivers.
+allow_taint = ""
+
+[ssh]
+# ssh-max-auth-tries reports a MaxAuthTries above this.
+max_auth_tries = 6
+# Read the effective settings with `sshd -T` when running as root.
+use_sshd = true
+
+[kernel]
+# sysctl names whose checks are skipped, e.g. ["kernel.unprivileged_userns_clone"].
+ignore = []

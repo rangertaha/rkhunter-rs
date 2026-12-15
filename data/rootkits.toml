@@ -1,0 +1,159 @@
+# Known rootkit and backdoor artifacts: file and directory paths and kernel
+# module names taken from public research. See data/README.md for where each
+# entry comes from.
+#
+#   files   absolute paths of files (anything that exists there counts)
+#   dirs    absolute paths of directories
+#   names   bare file names, looked for in the library directories (/lib,
+#           /lib64, /usr/lib, /usr/lib64, their tls and multiarch subdirs)
+#   modules kernel module names; dashes and underscores are the same
+#
+# Only names that are specific to the malware are listed. Generic names a
+# normal system could also have are left out.
+
+[[rootkit]]
+name = "Diamorphine"
+kind = "LKM rootkit"
+modules = ["diamorphine"]
+source = "https://github.com/m0nad/Diamorphine"
+
+[[rootkit]]
+name = "Reptile"
+kind = "LKM rootkit"
+dirs = ["/reptile", "/etc/intel_audio"]
+files = [
+    "/reptile/reptile",
+    "/reptile/reptile_cmd",
+    "/reptile/reptile_shell",
+    "/reptile/reptile_start",
+    "/reptile/reptile_rc",
+    "/lib/udev/reptile",
+    "/etc/intel_audio/intel_audio_start",
+    "/etc/intel_audio/intel_audio_reverse",
+]
+modules = ["reptile", "reptile_module", "intel_audio"]
+source = "https://github.com/f0rb1dd3n/Reptile; https://asec.ahnlab.com/en/55785/"
+
+[[rootkit]]
+name = "Suterusu"
+kind = "LKM rootkit"
+modules = ["suterusu"]
+source = "https://github.com/mncoppola/suterusu"
+
+[[rootkit]]
+name = "KoviD"
+kind = "LKM rootkit"
+modules = ["kovid"]
+source = "https://github.com/carloslack/KoviD"
+
+[[rootkit]]
+name = "Nuk3Gh0st"
+kind = "LKM rootkit"
+dirs = ["/usr/share/nuk3gh0st"]
+files = ["/etc/init.d/nuk3gh0st.startup", "/etc/init/nuk3gh0st.conf"]
+modules = ["rootkit"]
+source = "https://github.com/juanschallibaum/Nuk3Gh0st"
+
+[[rootkit]]
+name = "brokepkg"
+kind = "LKM rootkit"
+modules = ["brokepkg"]
+source = "https://github.com/R3tr074/brokepkg"
+
+[[rootkit]]
+name = "Syslogk"
+kind = "LKM rootkit with a Rekoobe backdoor"
+dirs = ["/etc/rc-Zobk0jpi"]
+files = ["/etc/rc-Zobk0jpi/PgSD93ql", "/proc/syslogk"]
+source = "https://www.gendigital.com/blog/insights/research/linux-threat-hunting-syslogk-a-kernel-rootkit-found-under-development-in-the-wild"
+
+[[rootkit]]
+name = "Jynx2"
+kind = "LD_PRELOAD rootkit"
+dirs = ["/XxJynx"]
+files = ["/XxJynx/reality.so"]
+source = "https://github.com/chokepoint/Jynx2"
+
+[[rootkit]]
+name = "OrBit"
+kind = "LD_PRELOAD rootkit"
+dirs = ["/lib/libntpVnQE6mk", "/dev/shm/ldx"]
+files = [
+    "/lib/libntpVnQE6mk/.l",
+    "/lib/libntpVnQE6mk/.logpam",
+    "/lib/libntpVnQE6mk/sshpass.txt",
+    "/dev/shm/ldx/.l",
+    "/tmp/.orbit",
+]
+source = "https://intezer.com/blog/incident-response/orbit-new-undetected-linux-threat/"
+
+[[rootkit]]
+name = "Ebury"
+kind = "OpenSSH backdoor"
+names = [
+    "libkeyutils.so.1.9",
+    "libns2.so",
+    "libns5.so",
+    "libpw3.so",
+    "libpw5.so",
+    "libsbr.so",
+    "libslr.so",
+    "libstz.so",
+    "libtsq.so",
+    "libtsr.so",
+    "libkeystats.so",
+    "libkeyctl.so",
+    "librwctl.so",
+]
+source = "https://github.com/eset/malware-ioc/tree/master/windigo; https://web-assets.esetstatic.com/wls/2014/03/operation_windigo.pdf"
+
+[[rootkit]]
+name = "XorDdos"
+kind = "DDoS bot with an LKM rootkit"
+files = [
+    "/etc/cron.hourly/gcc.sh",
+    "/etc/cron.hourly/gcc4.sh",
+    "/var/run/gcc.pid",
+    "/proc/rs_dev",
+    "/lib/libudev.so.6",
+]
+source = "https://www.microsoft.com/en-us/security/blog/2022/05/19/rise-in-xorddos-a-deeper-look-at-the-stealthy-ddos-malware-targeting-linux-devices/"
+
+[[rootkit]]
+name = "Kinsing"
+kind = "cryptominer with a userland rootkit"
+files = [
+    "/etc/kinsing",
+    "/tmp/kinsing",
+    "/var/tmp/kinsing",
+    "/dev/shm/kinsing",
+    "/tmp/kdevtmpfsi",
+    "/etc/libsystem.so",
+    "/lib/systemd/system/bot.service",
+]
+source = "https://www.trendmicro.com/en_us/research/20/k/analysis-of-kinsing-malwares-use-of-rootkit.html; https://www.sysdig.com/blog/zoom-into-kinsing-kdevtmpfsi"
+
+[[rootkit]]
+name = "BPFDoor"
+kind = "BPF backdoor"
+files = ["/dev/shm/kdmtmpflush", "/var/run/haldrund.pid", "/var/run/kdevrund.pid"]
+source = "https://www.elastic.co/security-labs/a-peek-behind-the-bpfdoor"
+
+[[rootkit]]
+name = "perfctl"
+kind = "cryptominer with a userland rootkit"
+files = [
+    "/usr/bin/perfcc",
+    "/usr/bin/wizlmsh",
+    "/usr/lib/libpprocps.so",
+    "/usr/lib/libfsnkdev.so",
+    "/root/.config/cron/perfcc",
+]
+dirs = ["/tmp/.xdiag"]
+source = "https://www.aquasec.com/blog/perfctl-a-stealthy-malware-targeting-millions-of-linux-servers/"
+
+[[rootkit]]
+name = "Phalanx2"
+kind = "LKM rootkit"
+dirs = ["/etc/khubd.p2"]
+source = "https://isc.sans.edu/diary/Active+attacks+using+stolen+SSH+keys+UPDATED/4937/"
