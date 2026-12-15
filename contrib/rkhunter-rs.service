@@ -1,0 +1,24 @@
+# Example unit: runs `rkhunter-rs check` and leaves the JSON report in
+# /var/log/rkhunter-rs/report.json. Not enabled by the package. To use it:
+#
+#   cp /usr/share/doc/rkhunter-rs/examples/rkhunter-rs.{service,timer} /etc/systemd/system/
+#   rkhunter-rs baseline          # once, on a system you trust
+#   systemctl daemon-reload && systemctl enable --now rkhunter-rs.timer
+#
+# The unit fails (exit status 1) when a check warns, so it shows up in
+# `systemctl --failed` and OnFailure= handlers.
+
+[Unit]
+Description=rkhunter-rs host integrity and hardening check
+Documentation=man:rkhunter-rs(1) https://rangertaha.github.io/rkhunter-rs/
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/rkhunter-rs check --quiet --no-colour --report-file /var/log/rkhunter-rs/report.json
+Nice=10
+IOSchedulingClass=idle
+LogsDirectory=rkhunter-rs
+ProtectHome=read-only
+ProtectSystem=strict
+NoNewPrivileges=yes
