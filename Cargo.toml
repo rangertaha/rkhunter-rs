@@ -2,5 +2,79 @@
 name = "rkhunter-rs"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+description = "Linux host integrity and hardening auditor: file baselines, hidden processes and ports, rootkit artifacts and ssh, sudo, kernel and account settings."
+authors = ["Rangertaha"]
+readme = "README.md"
+repository = "https://github.com/rangertaha/rkhunter-rs"
+homepage = "https://rangertaha.github.io/rkhunter-rs/"
+documentation = "https://docs.rs/rkhunter-rs"
+keywords = ["rkhunter", "rootkit", "audit", "hardening", "security"]
+categories = ["command-line-utilities", "os::linux-apis"]
+exclude = ["docs/", "scripts/", ".github/"]
+
+[lib]
+name = "rkhunter_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rkhunter-rs"
+path = "src/main.rs"
 
 [dependencies]
+clap = { version = "4", features = ["derive"] }
+clap_complete = "4"
+clap_mangen = "0.3"
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+toml = { version = "0.9", default-features = false, features = ["parse", "serde", "std"] }
+
+[dev-dependencies]
+assert_cmd = "2"
+tempfile = "3"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+[package.metadata.deb]
+maintainer = "Rangertaha"
+copyright = "2026 Rangertaha"
+license-file = ["LICENSE", "0"]
+section = "admin"
+priority = "optional"
+depends = ""
+extended-description = "Audits a Linux host for rootkits, tampering and weak settings. Records a baseline of hashes and attributes of system binaries and config files and reports changes, looks for processes, ports and kernel modules hidden from /proc, checks for known rootkit files and modules, preloaded libraries, deleted running binaries and recently changed startup files, and reviews sshd, sudoers, kernel parameters and account settings. Prints a readable report or JSON. The systemd service and timer and the cron entry under /usr/share/doc/rkhunter-rs/examples are not enabled."
+assets = [
+    ["target/release/rkhunter-rs", "usr/bin/", "755"],
+    ["etc/config.toml", "etc/rkhunter-rs/config.toml", "644"],
+    ["README.md", "usr/share/doc/rkhunter-rs/README.md", "644"],
+    ["LICENSE", "usr/share/doc/rkhunter-rs/LICENSE", "644"],
+    ["contrib/rkhunter-rs.service", "usr/share/doc/rkhunter-rs/examples/rkhunter-rs.service", "644"],
+    ["contrib/rkhunter-rs.timer", "usr/share/doc/rkhunter-rs/examples/rkhunter-rs.timer", "644"],
+    ["contrib/rkhunter-rs.cron", "usr/share/doc/rkhunter-rs/examples/rkhunter-rs.cron", "644"],
+    ["target/dist/rkhunter-rs.1", "usr/share/man/man1/rkhunter-rs.1", "644"],
+    ["target/dist/rkhunter-rs.bash", "usr/share/bash-completion/completions/rkhunter-rs", "644"],
+    ["target/dist/_rkhunter-rs", "usr/share/zsh/vendor-completions/_rkhunter-rs", "644"],
+    ["target/dist/rkhunter-rs.fish", "usr/share/fish/vendor_completions.d/rkhunter-rs.fish", "644"],
+]
+conf-files = ["/etc/rkhunter-rs/config.toml"]
+
+[package.metadata.generate-rpm]
+assets = [
+    { source = "target/release/rkhunter-rs", dest = "/usr/bin/rkhunter-rs", mode = "755" },
+    { source = "etc/config.toml", dest = "/etc/rkhunter-rs/config.toml", mode = "644", config = "noreplace" },
+    { source = "README.md", dest = "/usr/share/doc/rkhunter-rs/README.md", mode = "644", doc = true },
+    { source = "LICENSE", dest = "/usr/share/doc/rkhunter-rs/LICENSE", mode = "644", doc = true },
+    { source = "contrib/rkhunter-rs.service", dest = "/usr/share/doc/rkhunter-rs/examples/rkhunter-rs.service", mode = "644", doc = true },
+    { source = "contrib/rkhunter-rs.timer", dest = "/usr/share/doc/rkhunter-rs/examples/rkhunter-rs.timer", mode = "644", doc = true },
+    { source = "contrib/rkhunter-rs.cron", dest = "/usr/share/doc/rkhunter-rs/examples/rkhunter-rs.cron", mode = "644", doc = true },
+    { source = "target/dist/rkhunter-rs.1", dest = "/usr/share/man/man1/rkhunter-rs.1", mode = "644", doc = true },
+    { source = "target/dist/rkhunter-rs.bash", dest = "/usr/share/bash-completion/completions/rkhunter-rs", mode = "644" },
+    { source = "target/dist/_rkhunter-rs", dest = "/usr/share/zsh/site-functions/_rkhunter-rs", mode = "644" },
+    { source = "target/dist/rkhunter-rs.fish", dest = "/usr/share/fish/vendor_completions.d/rkhunter-rs.fish", mode = "644" },
+]
