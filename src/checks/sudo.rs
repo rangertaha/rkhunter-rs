@@ -175,10 +175,7 @@ pub fn nopasswd_all(lines: &[Line]) -> Vec<String> {
             {
                 s = s[end + 1..].trim();
             }
-            loop {
-                let Some((tag, rest)) = s.split_once(':') else {
-                    break;
-                };
+            while let Some((tag, rest)) = s.split_once(':') {
                 let tag = tag.trim();
                 if !TAGS.contains(&tag) {
                     break;
