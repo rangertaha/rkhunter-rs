@@ -346,7 +346,7 @@ Where the originals do more is listed under TODO.
 ## Documentation
 
 The docs site at https://rangertaha.github.io/rkhunter-rs/ is published by
-the Pages workflow when a release is tagged. `rkhunter-rs --help` and the
+the Pages workflow when it is run by hand. `rkhunter-rs --help` and the
 man page in the packages list every option and check. See also
 [data/README.md](data/README.md) for where the rootkit data comes from,
 [CONTRIBUTING.md](CONTRIBUTING.md) and the [CHANGELOG](CHANGELOG.md).
