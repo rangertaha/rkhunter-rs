@@ -1,14 +1,12 @@
 # rkhunter-rs
 
 [![Build](https://github.com/rangertaha/rkhunter-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/rkhunter-rs/actions/workflows/release.yml)
-[![Coverage](https://img.shields.io/endpoint?url=https://rangertaha.github.io/rkhunter-rs/coverage.json)](https://rangertaha.github.io/rkhunter-rs/)
-[![Release](https://img.shields.io/github/v/release/rangertaha/rkhunter-rs)](https://github.com/rangertaha/rkhunter-rs/releases/latest)
 [![crates.io](https://img.shields.io/crates/v/rkhunter-rs.svg)](https://crates.io/crates/rkhunter-rs)
-[![Docs](https://img.shields.io/badge/docs-site-blue.svg)](https://rangertaha.github.io/rkhunter-rs/)
+[![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](docs/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org)
 [![Dependencies](https://deps.rs/repo/github/rangertaha/rkhunter-rs/status.svg)](https://deps.rs/repo/github/rangertaha/rkhunter-rs)
-[![Downloads](https://img.shields.io/github/downloads/rangertaha/rkhunter-rs/total)](https://github.com/rangertaha/rkhunter-rs/releases)
+[![Downloads](https://img.shields.io/crates/d/rkhunter-rs.svg)](https://crates.io/crates/rkhunter-rs)
 [![Stars](https://img.shields.io/github/stars/rangertaha/rkhunter-rs)](https://github.com/rangertaha/rkhunter-rs/stargazers)
 
 Audits a Linux host for rootkits, tampering and weak settings. It covers
@@ -52,6 +50,14 @@ nothing is sent over the network.
 
 ## Installation
 
+From crates.io:
+
+```bash
+cargo install rkhunter-rs
+```
+
+There is no GitHub release yet. Until there is one, build the packages below with `make deb rpm` (needs cargo-deb and cargo-generate-rpm).
+
 Download the `.deb`, `.rpm` or tarball for x86_64 or aarch64 from the
 [Releases](https://github.com/rangertaha/rkhunter-rs/releases) page. All of
 them hold a static binary, so they install on any distribution release.
@@ -65,12 +71,6 @@ sudo rpm -i rkhunter-rs-0.1.0-1.x86_64.rpm      # or .aarch64.rpm
 The packages install the default config as /etc/rkhunter-rs/config.toml and
 a systemd service and timer and a cron entry under
 /usr/share/doc/rkhunter-rs/examples. Neither is enabled.
-
-From crates.io:
-
-```bash
-cargo install rkhunter-rs
-```
 
 From source:
 

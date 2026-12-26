@@ -44,5 +44,5 @@ All notable changes to this project are kept here. The format follows
   binary, a man page, bash, zsh and fish completions, the default config
   and an example systemd service and timer and cron entry (not enabled).
 
-[Unreleased]: https://github.com/rangertaha/rkhunter-rs/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/rangertaha/rkhunter-rs/releases/tag/v0.1.0
+[Unreleased]: https://github.com/rangertaha/rkhunter-rs/commits/main
+[0.1.0]: https://crates.io/crates/rkhunter-rs/0.1.0
